@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Irrigation System for Precision Farming</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eafaf1;
+}
+
+header{
+background:#2E8B57;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+width:90%;
+margin:30px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card i{
+font-size:50px;
+margin-bottom:15px;
+color:#2E8B57;
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.value{
+font-size:35px;
+font-weight:bold;
+color:#333;
+}
+
+.progress{
+width:100%;
+height:20px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.bar{
+height:20px;
+width:45%;
+background:#3498db;
+transition:1s;
+}
+
+.status{
+margin-top:15px;
+font-size:22px;
+font-weight:bold;
+}
+
+button{
+margin-top:15px;
+padding:10px 25px;
+background:#2E8B57;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:18px;
+}
+
+button:hover{
+background:#1d6f44;
+}
+
+.recommend{
+width:90%;
+margin:20px auto;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+text-align:center;
+}
+
+.recommend h2{
+margin-bottom:15px;
+color:#2E8B57;
+}
+
+footer{
+margin-top:30px;
+background:#2E8B57;
+color:white;
+text-align:center;
+padding:15px;
+font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+🌱 Smart Irrigation System for Precision Farming
+</header>
+
+<div class="container">
+
+<div class="card">
+<i class="fa-solid fa-seedling"></i>
+<h2>Soil Moisture</h2>
+<div class="value" id="moisture">45%</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-temperature-high"></i>
+<h2>Temperature</h2>
+<div class="value" id="temperature">30°C</div>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-cloud-rain"></i>
+<h2>Humidity</h2>
+<div class="value" id="humidity">65%</div>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-cloud"></i>
+<h2>Rain Status</h2>
+<div class="status" id="rain">No Rain</div>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-faucet-drip"></i>
+<h2>Water Pump</h2>
+<div class="status" id="pump">OFF</div>
+
+<button onclick="togglePump()">Turn ON</button>
+</div>
+
+</div>
+
+<div class="recommend">
+<h2>Irrigation Recommendation</h2>
+
+<p id="recommendation">
+Soil moisture is moderate. Irrigation is recommended.
+</p>
+
+</div>
+
+<footer>
+Precision Farming Dashboard | Smart Irrigation Project
+</footer>
+
+<script>
+
+function togglePump(){
+
+let pump=document.getElementById("pump");
+let btn=document.querySelector("button");
+
+if(pump.innerHTML=="OFF"){
+
+pump.innerHTML="ON";
+pump.style.color="green";
+btn.innerHTML="Turn OFF";
+
+}
+
+else{
+
+pump.innerHTML="OFF";
+pump.style.color="red";
+btn.innerHTML="Turn ON";
+
+}
+
+}
+
+function updateData(){
+
+let moisture=Math.floor(Math.random()*101);
+let temp=Math.floor(Math.random()*10)+25;
+let humidity=Math.floor(Math.random()*41)+40;
+
+document.getElementById("moisture").innerHTML=moisture+"%";
+document.getElementById("temperature").innerHTML=temp+"°C";
+document.getElementById("humidity").innerHTML=humidity+"%";
+
+document.getElementById("bar").style.width=moisture+"%";
+
+if(moisture<30){
+
+document.getElementById("recommendation").innerHTML=
+"⚠ Soil is Dry. Switch ON the irrigation pump.";
+
+}
+
+else if(moisture<60){
+
+document.getElementById("recommendation").innerHTML=
+"🌱 Soil moisture is moderate. Irrigation is recommended.";
+
+}
+
+else{
+
+document.getElementById("recommendation").innerHTML=
+"✅ Soil moisture is sufficient. No irrigation needed.";
+
+}
+
+if(Math.random()>0.7){
+
+document.getElementById("rain").innerHTML="Rain Detected";
+document.getElementById("rain").style.color="blue";
+
+}
+
+else{
+
+document.getElementById("rain").innerHTML="No Rain";
+document.getElementById("rain").style.color="black";
+
+}
+
+}
+
+setInterval(updateData,3000);
+
+</script>
+
+</body>
+</html>
